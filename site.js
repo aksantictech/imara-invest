@@ -1,9 +1,38 @@
 const toggle = document.querySelector('.menu');
 const contactForm = document.querySelector('.contact-form');
+const contactButton = contactForm.querySelector('button');
+const contactStatus = contactForm.querySelector('.contact-status');
+let directContact = false;
 
-contactForm.addEventListener('submit', event => {
+fetch('/api/contact').then(response => response.ok ? response.json() : null).then(result => {
+  if (!result?.available) return;
+  directContact = true;
+  contactButton.textContent = 'Envoyer le message';
+  contactForm.querySelector('.contact-help').hidden = true;
+}).catch(() => {});
+
+contactForm.addEventListener('submit', async event => {
   event.preventDefault();
   const fields = new FormData(contactForm);
+  if (directContact) {
+    contactButton.disabled = true;
+    contactStatus.textContent = 'Envoi en cours…';
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(fields))
+      });
+      if (response.status !== 204) throw new Error('Envoi refusé');
+      contactForm.reset();
+      contactStatus.textContent = 'Votre message a été envoyé.';
+    } catch {
+      contactStatus.textContent = 'Le message n’a pas pu être envoyé. Réessayez ou écrivez à contact@imarainvest.org.';
+    } finally {
+      contactButton.disabled = false;
+    }
+    return;
+  }
   const body = [
     'Nom : ' + fields.get('name'),
     'Entreprise : ' + (fields.get('company').trim() || 'Non renseignée'),

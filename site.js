@@ -1,5 +1,21 @@
 const introScreen = document.querySelector('.intro-screen');
-if (typeof introScreen?.showModal === 'function') {
+let introSeen = false;
+try {
+  introSeen = sessionStorage.getItem('imara-intro-seen') === '1';
+} catch {
+  // The intro is optional when browser storage is unavailable.
+  introSeen = true;
+}
+
+if (!introSeen && typeof introScreen?.showModal === 'function') {
+  try {
+    sessionStorage.setItem('imara-intro-seen', '1');
+  } catch {
+    introSeen = true;
+  }
+}
+
+if (!introSeen && typeof introScreen?.showModal === 'function') {
   introScreen.showModal();
   const introTimer = window.setTimeout(() => introScreen.close(), 5000);
   introScreen.addEventListener('close', () => window.clearTimeout(introTimer), { once: true });

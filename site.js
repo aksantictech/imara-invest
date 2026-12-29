@@ -1,3 +1,7 @@
+if (window.location.hash === '#accueil') {
+  history.replaceState(history.state, '', window.location.pathname + window.location.search);
+}
+
 const toggle = document.querySelector('.menu');
 const contactForm = document.querySelector('.contact-form');
 const contactButton = contactForm.querySelector('button');

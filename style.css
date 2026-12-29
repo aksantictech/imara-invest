@@ -95,7 +95,7 @@ footer { background: var(--ink); color: #d6e7e8; }
   .hero { min-height: 560px; background-position: center, center, 65% center; }
   .partner-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 650px) {
+@media (max-width: 800px) {
   .nav { min-height: 64px; flex-wrap: wrap; }
   .brand img { width: 62px; height: 62px; }
   .menu:not([hidden]) { display: inline-block; padding: .6rem .9rem; background: white; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }

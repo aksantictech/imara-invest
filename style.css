@@ -24,11 +24,26 @@ body { margin: 0; }
   margin: 0;
   padding: 1rem;
   border: 0;
-  background: white;
+  background:
+    radial-gradient(ellipse at center, #ffffff 0%, #ffffffed 18%, transparent 62%),
+    radial-gradient(circle at 1px 1px, #006f5c38 1px, transparent 2px) 0 0 / 48px 48px,
+    linear-gradient(90deg, #08274710 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(#08274710 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(135deg, #e4f4ee, #f8fbfc 55%, #e6eef7);
   perspective: 700px;
 }
 .intro-screen[open] { display: grid; place-items: center; }
-.intro-screen img { display: block; width: min(160px, 42vw); height: auto; animation: intro-spin 2.5s ease-in-out 2; }
+.intro-screen::before, .intro-screen::after {
+  content: "";
+  position: absolute;
+  width: min(27vw, 260px);
+  height: min(18vh, 130px);
+  border: 1px solid #006f5c35;
+  pointer-events: none;
+}
+.intro-screen::before { top: 20%; left: 8%; border-left: 0; border-top: 0; border-bottom-right-radius: 2rem; }
+.intro-screen::after { right: 8%; bottom: 20%; border-right: 0; border-bottom: 0; border-top-left-radius: 2rem; }
+.intro-screen img { display: block; width: min(160px, 42vw); height: auto; border-radius: 18%; animation: intro-spin 2.5s ease-in-out 2; }
 @keyframes intro-spin {
   from { transform: rotateY(0); }
   to { transform: rotateY(360deg); }

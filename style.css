@@ -82,6 +82,7 @@ section[id] { scroll-margin-top: 77px; }
 address { font-style: normal; margin-bottom: 1.2rem; }
 footer { background: var(--ink); color: #d6e7e8; }
 .footer { justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 1.4rem; font-size: .9rem; }
+.webmail-link { display: inline-flex; align-items: center; gap: .4rem; }
 .hero-inner > * { animation: rise .7s both; }
 .hero-inner .actions { animation-delay: .12s; }
 .arrived { animation: rise .65s both; }

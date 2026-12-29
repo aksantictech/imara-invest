@@ -116,6 +116,7 @@ function reply(topic) {
   }
   answerBox.replaceChildren(text, link);
   answerBox.scrollIntoView({ block: 'nearest' });
+  void playChatSignal({ from: 580, to: 760, level: 0.035 }).catch(() => {});
 }
 
 function matchTopic(question) {
@@ -130,7 +131,7 @@ function matchTopic(question) {
 launchChat.hidden = false;
 let chatAudio;
 
-async function playChatSignal() {
+async function playChatSignal({ from = 740, to = 520, level = 0.055 } = {}) {
   if (!window.AudioContext) return;
 
   chatAudio ??= new AudioContext();
@@ -138,10 +139,10 @@ async function playChatSignal() {
   const start = chatAudio.currentTime;
   const tone = chatAudio.createOscillator();
   const volume = chatAudio.createGain();
-  tone.frequency.setValueAtTime(740, start);
-  tone.frequency.exponentialRampToValueAtTime(520, start + 0.13);
+  tone.frequency.setValueAtTime(from, start);
+  tone.frequency.exponentialRampToValueAtTime(to, start + 0.13);
   volume.gain.setValueAtTime(0, start);
-  volume.gain.linearRampToValueAtTime(0.055, start + 0.015);
+  volume.gain.linearRampToValueAtTime(level, start + 0.015);
   volume.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
   tone.connect(volume).connect(chatAudio.destination);
   tone.onended = () => {

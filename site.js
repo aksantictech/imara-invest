@@ -1,3 +1,10 @@
+const introScreen = document.querySelector('.intro-screen');
+if (typeof introScreen?.showModal === 'function') {
+  introScreen.showModal();
+  const introTimer = window.setTimeout(() => introScreen.close(), 5000);
+  introScreen.addEventListener('close', () => window.clearTimeout(introTimer), { once: true });
+}
+
 if (window.location.hash === '#accueil') {
   history.replaceState(history.state, '', window.location.pathname + window.location.search);
 }

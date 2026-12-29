@@ -14,6 +14,26 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; }
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: white;
+  perspective: 700px;
+}
+.intro-screen[open] { display: grid; place-items: center; }
+.intro-screen img { display: block; width: min(160px, 42vw); height: auto; animation: intro-spin 2.5s ease-in-out 2; }
+@keyframes intro-spin {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(360deg); }
+}
+html:has(.intro-screen[open]) { overflow: hidden; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #b77e09; outline-offset: 5px; }
 .wrap { width: min(90%, 1200px); margin-inline: auto; }

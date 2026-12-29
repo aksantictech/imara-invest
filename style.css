@@ -43,7 +43,10 @@ body { margin: 0; }
 }
 .intro-screen::before { top: 20%; left: 8%; border-left: 0; border-top: 0; border-bottom-right-radius: 2rem; }
 .intro-screen::after { right: 8%; bottom: 20%; border-right: 0; border-bottom: 0; border-top-left-radius: 2rem; }
-.intro-screen img { display: block; width: min(160px, 42vw); height: auto; border-radius: 18%; animation: intro-spin 2.5s ease-in-out 2; }
+.intro-screen img { display: block; width: min(160px, 48vw, 52dvh); height: auto; border-radius: 18%; animation: intro-spin 2.5s ease-in-out 2; }
+@media (max-width: 600px) {
+  .intro-screen::before, .intro-screen::after { width: 23vw; height: 12dvh; }
+}
 @keyframes intro-spin {
   from { transform: rotateY(0); }
   to { transform: rotateY(360deg); }

@@ -41,11 +41,22 @@ toggle.addEventListener('click', () => {
 });
 
 navigation.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const section = document.getElementById(link.hash.slice(1) || 'accueil');
+    if (!section) return;
+
+    event.preventDefault();
     if (toggle.getAttribute('aria-expanded') === 'true') {
       closeMenu();
-      toggle.focus({ preventScroll: true });
     }
+    if (window.location.hash) {
+      history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    }
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+    section.scrollIntoView();
   });
 });
 

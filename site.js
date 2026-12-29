@@ -94,8 +94,8 @@ const answers = {
   formation: ['Nous proposons des formations professionnelles et des ateliers adaptés aux besoins de vos équipes.', '#expertises', 'Découvrir les formations'],
   numerique: ['Nous concevons des logiciels sur mesure et proposons du conseil, des audits et de l’assistance technique.', '#expertises', 'Découvrir les expertises'],
   evenement: ['Nous accompagnons la préparation de conférences, de séminaires, d’ateliers et de lancements professionnels à Kinshasa.', '#evenementiel', 'Voir l’offre événementielle'],
-  contact: ['Retrouvez-nous à Silikin Village, à Kinshasa. Téléphone +243 813 084 408. E-mail contact@imarainvest.cd.', '#contact', 'Voir les coordonnées'],
-  other: ['Je peux vous renseigner sur les formations, les solutions numériques, l’événementiel et les coordonnées.', 'mailto:contact@imarainvest.cd', 'Écrire à IMARA INVEST']
+  contact: ['Retrouvez-nous à Silikin Village, à Kinshasa. Téléphone +243 813 084 408. E-mail contact@imarainvest.org.', '#contact', 'Voir les coordonnées'],
+  other: ['Je peux vous renseigner sur les formations, les solutions numériques, l’événementiel et les coordonnées.', 'mailto:contact@imarainvest.org', 'Écrire à IMARA INVEST']
 };
 
 function setChatOpen(open) {

@@ -69,6 +69,8 @@ section[id] { scroll-margin-top: 77px; }
 .card { padding: clamp(1.35rem, 3vw, 2.35rem); }
 .card svg { width: 54px; height: 54px; padding: 10px; margin-bottom: 1.6rem; background: #e9f5f1; color: var(--green); border-radius: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .card p, .partner p { margin-bottom: 0; }
+.card-link { display: inline-block; margin-top: .75rem; }
+#solutions-ia { scroll-margin-top: 85px; }
 .about { background: #eaf3f0; }
 .about-grid { grid-template-columns: 1fr 1fr; }
 .about-image { width: 100%; height: auto; aspect-ratio: 1.22; object-fit: cover; border-radius: 16px; box-shadow: -8px 8px 0 #017762; }

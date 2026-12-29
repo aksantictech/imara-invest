@@ -137,7 +137,8 @@ footer { background: var(--ink); color: #d6e7e8; }
 .chat-widget { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 6; display: grid; justify-items: end; gap: .65rem; pointer-events: none; }
 .chat-widget > * { pointer-events: auto; }
 .chat-widget [hidden] { display: none; }
-.chat-launch { cursor: pointer; border-color: var(--gold); box-shadow: 0 8px 24px #081c313d; }
+.chat-launch { width: 64px; height: 64px; padding: 0; border-radius: 50%; cursor: pointer; border-color: var(--gold); box-shadow: 0 8px 24px #081c313d; }
+.chat-launch:hover, .chat-launch[aria-expanded="true"] { background: var(--green); }
 .chat-panel { width: min(23rem, calc(100vw - 2.5rem)); max-height: calc(100dvh - 6rem); display: flex; flex-direction: column; background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 40px #081c313d; }
 .chat-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; background: var(--deep); color: white; padding: .7rem 1rem; border-radius: 13px 13px 0 0; }
 .chat-header h2 { font-size: 1.15rem; margin: 0; letter-spacing: 0; }

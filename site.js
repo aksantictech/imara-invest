@@ -128,7 +128,35 @@ function matchTopic(question) {
 }
 
 launchChat.hidden = false;
-launchChat.addEventListener('click', () => setChatOpen(chat.hidden));
+let chatAudio;
+
+async function playChatSignal() {
+  if (!window.AudioContext) return;
+
+  chatAudio ??= new AudioContext();
+  if (chatAudio.state === 'suspended') await chatAudio.resume();
+  const start = chatAudio.currentTime;
+  const tone = chatAudio.createOscillator();
+  const volume = chatAudio.createGain();
+  tone.frequency.setValueAtTime(740, start);
+  tone.frequency.exponentialRampToValueAtTime(520, start + 0.13);
+  volume.gain.setValueAtTime(0, start);
+  volume.gain.linearRampToValueAtTime(0.055, start + 0.015);
+  volume.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+  tone.connect(volume).connect(chatAudio.destination);
+  tone.onended = () => {
+    tone.disconnect();
+    volume.disconnect();
+  };
+  tone.start(start);
+  tone.stop(start + 0.17);
+}
+
+launchChat.addEventListener('click', () => {
+  const opening = chat.hidden;
+  setChatOpen(opening);
+  if (opening) void playChatSignal().catch(() => {});
+});
 closeChat.addEventListener('click', () => setChatOpen(false));
 document.querySelectorAll('[data-topic]').forEach(button => {
   button.addEventListener('click', () => reply(button.dataset.topic));

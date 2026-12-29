@@ -2,46 +2,26 @@ const toggle = document.querySelector('.menu');
 const contactForm = document.querySelector('.contact-form');
 const contactButton = contactForm.querySelector('button');
 const contactStatus = contactForm.querySelector('.contact-status');
-let directContact = false;
-
-fetch('/api/contact').then(response => response.ok ? response.json() : null).then(result => {
-  if (!result?.available) return;
-  directContact = true;
-  contactButton.textContent = 'Envoyer le message';
-  contactForm.querySelector('.contact-help').hidden = true;
-}).catch(() => {});
-
 contactForm.addEventListener('submit', async event => {
   event.preventDefault();
+  if (contactButton.disabled) return;
   const fields = new FormData(contactForm);
-  if (directContact) {
-    contactButton.disabled = true;
-    contactStatus.textContent = 'Envoi en cours…';
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(fields))
-      });
-      if (response.status !== 204) throw new Error('Envoi refusé');
-      contactForm.reset();
-      contactStatus.textContent = 'Votre message a été envoyé.';
-    } catch {
-      contactStatus.textContent = 'Le message n’a pas pu être envoyé. Réessayez ou écrivez à contact@imarainvest.org.';
-    } finally {
-      contactButton.disabled = false;
-    }
-    return;
+  contactButton.disabled = true;
+  contactStatus.textContent = 'Envoi en cours…';
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(fields))
+    });
+    if (response.status !== 204) throw new Error('Envoi refusé');
+    contactForm.reset();
+    contactStatus.textContent = 'Votre message a été envoyé.';
+  } catch {
+    contactStatus.textContent = 'Le message n’a pas pu être envoyé. Réessayez ou écrivez à contact@imarainvest.org.';
+  } finally {
+    contactButton.disabled = false;
   }
-  const body = [
-    'Nom : ' + fields.get('name'),
-    'Entreprise : ' + (fields.get('company').trim() || 'Non renseignée'),
-    'Téléphone : ' + fields.get('phone'),
-    'E-mail : ' + fields.get('email'),
-    '',
-    fields.get('message')
-  ].join('\r\n');
-  window.location.href = 'mailto:contact@imarainvest.org?subject=Contact%20via%20imarainvest.org&body=' + encodeURIComponent(body);
 });
 contactForm.hidden = false;
 const navigation = document.querySelector('#navigation');
